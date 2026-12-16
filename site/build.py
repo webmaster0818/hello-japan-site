@@ -64,9 +64,9 @@ article h3{font-size:18px;margin:1.6em 0 .4em}
 table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#eef4fc;width:30%}
 .src{font-size:13px;color:#5b6b85;border-top:1px dashed var(--line);margin-top:28px;padding-top:12px}
 .note{font-size:14px;background:var(--bg);border-radius:10px;padding:12px 16px}
-.cta{background:var(--blue);color:#fff;border-radius:20px;padding:32px;margin:48px 0;text-align:center}
-.cta h2{border:0;padding:0;margin:0 0 10px;color:#fff}.cta p{margin:0 0 18px}
-.cta .btn.sub{background:transparent;color:#fff;border-color:#fff;margin-left:8px}
+.cta-box{background:var(--blue);color:#fff;border-radius:20px;padding:32px;margin:48px 0;text-align:center}
+.cta-box h2{border:0;padding:0;margin:0 0 10px;color:#fff}.cta-box p{margin:0 0 18px}
+.cta-box .btn.sub{background:transparent;color:#fff;border-color:#fff;margin-left:8px}
 .related{margin:32px 0}.related ul{padding-left:1.2em}
 footer.site{background:var(--navy);color:#cfd8e8;padding:36px 0;font-size:14px;margin-top:40px}footer.site a{color:#fff}
 footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:16px}
@@ -77,7 +77,9 @@ footer.site ul{list-style:none;padding:0;margin:0}footer.site li{margin:4px 0}
 def esc(s): return html.escape(s, quote=True)
 
 def logo():
-    return '<a class="logo" href="/" aria-label="HELLO JAPAN トップ">HELL<i class="o" aria-hidden="true"></i><span class="j">JAPAN</span></a>'
+    return '<a class="logo" href="/">'+LOGO_SVG+'</a>'
+
+LOGO_SVG = '<svg class="logo-svg" role="img" aria-label="HELLO JAPAN" width="143" height="34" viewBox="0 0 270 64"><text x="0" y="46" font-family="Noto Sans, sans-serif" font-weight="900" font-size="38" fill="#14284b">HELL</text><circle cx="111" cy="33" r="14" fill="none" stroke="#14284b" stroke-width="7"></circle><circle cx="111" cy="33" r="6" fill="#ff5a4e"></circle><text x="134" y="46" font-family="Noto Sans, sans-serif" font-weight="900" font-size="38" fill="#1f7ae0">JAPAN</text><path d="M134 57h126" stroke="#ffd84d" stroke-width="6" stroke-linecap="round"></path></svg>'
 
 def srcblock(srcs):
     if not srcs: return ''
@@ -85,11 +87,11 @@ def srcblock(srcs):
     return f'<p class="src">出典：{items}（{CHECKED}確認）</p>'
 
 def cta():
-    return (f'<div class="cta"><h2>生活オリエンテーションを、母国語のスマホ学習に</h2>'
+    return (f'<div class="cta-box"><h2>生活オリエンテーションを、母国語のスマホ学習に</h2>'
             f'<p>教材・理解度テスト・電子署名・確認書まで、ひとつで完結します。</p>'
             f'<a class="btn" href="{DEMO}">無料でデモを触る</a><a class="btn sub" href="/download/">資料を見る</a></div>')
 
-def page(path, title, desc, body, crumbs=None, jsonld=None):
+def page(path, title, desc, body, crumbs=None, jsonld=None, header=None, extra_css=''):
     url = BASE + path
     robots = '' if PUBLIC else '<meta name="robots" content="noindex, nofollow">'
     ld = []
@@ -111,12 +113,12 @@ def page(path, title, desc, body, crumbs=None, jsonld=None):
 <link rel="canonical" href="{url}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="HELLO JAPAN">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#1f7ae0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">{ldtag}</head><body>{prev}
-<header class="site"><div class="wrap">{logo()}<nav class="g">{nav}</nav><a class="btn" href="{DEMO}">デモを触る</a></div></header>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">{extra_css}{ldtag}</head><body>{prev}
+{header or f'<header class="site"><div class="wrap">{logo()}<nav class="g">{nav}</nav><a class="btn" href="{DEMO}">デモを触る</a></div></header>'}
 {crumbhtml}<main>{body}</main>
 <footer class="site"><div class="wrap cols">
-<div>{logo().replace('color:var(--navy)','')}<p>特定技能外国人の生活オリエンテーションを、母国語のスマホ学習で。</p></div>
+<div><a class="logo" href="/" style="background:#fff;border-radius:10px;padding:6px 10px;display:inline-block">{LOGO_SVG}</a><p>特定技能外国人の生活オリエンテーションを、母国語のスマホ学習で。</p></div>
 <ul><li><a href="/features/">機能</a></li><li><a href="/pricing/">料金</a></li><li><a href="/download/">資料</a></li><li><a href="/faq/">よくある質問</a></li></ul>
 <ul><li><a href="/orientation/">生活オリエンテーションとは</a></li>{''.join(f'<li><a href="/orientation/{s}/">{esc(t)}</a></li>' for s, t, *_ in TOPICS)}</ul>
 <ul><li><a href="/company/">運営者</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/contact/">お問い合わせ</a></li></ul>
@@ -227,31 +229,35 @@ def build():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
     open(os.path.join(OUT, 'style.css'), 'w').write(CSS)
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'top.css'), os.path.join(OUT, 'top.css'))
     open(os.path.join(OUT, 'favicon.svg'), 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#1f7ae0"/><circle cx="32" cy="32" r="17" fill="none" stroke="#fff" stroke-width="8"/><circle cx="32" cy="32" r="8" fill="#ff5a4e"/></svg>')
 
     # TOP
-    topic_cards = ''.join(f'<a class="card" href="/orientation/{s}/"><span class="n">{i}</span><h3>{esc(t)}</h3></a>' for i, (s, t, *_) in enumerate(TOPICS, 1))
-    top = f'''<section class="hero"><div class="wrap"><div>
-<p class="chips"><span>特定技能</span><span>登録支援機関</span><span>受入れ企業</span></p>
+    # TOP（okina 12/16：元のデモのトップをそのまま採用。下に解説ページへの入口を足す）
+    top = f'''<div class="top">
+<section class="top-hero"><div>
+<span class="top-badge">⭐ 特定技能の生活オリエンテーション</span>
 <h1>8時間の説明を、<br><em>母国語のスマホ学習</em>に。</h1>
-<p class="lead">特定技能外国人の生活オリエンテーションを、教材・理解度テスト・電子署名・確認書までひとつで。担当者は「止まっている人」だけを見れば大丈夫です。</p>
-<p><a class="btn" href="{DEMO}">無料でデモを触る</a> <a class="btn sub" href="/features/">機能を見る</a></p>
-<div class="chips"><span>日本語</span><span>Tiếng Việt</span><span>English</span><span>ほか順次</span></div></div>
-<div class="phone"><div class="scr"><b>Trang chủ</b><div class="bar"><i></i></div><ul><li><b>✓</b>1 はじめに</li><li><b>✓</b>2 日本の暮らし</li><li><b>▶</b>3 お金と銀行</li><li>4 役所の手続き</li><li>5 病院と健康</li><li>6 防災と緊急時</li></ul></div></div></div></section>
-<section class="band"><div class="wrap"><h2 class="sec">生活オリエンテーションの、こんな手間に</h2><div class="cards">
-<div class="card"><h3>本人の言語で説明が必要</h3><p>生活オリエンテーションは、本人が十分に理解できる言語で行うことが求められます。通訳の手配や日程の調整が必要になります。</p></div>
-<div class="card"><h3>8時間以上かかる</h3><p>入管庁の運用要領は、十分に理解するには少なくとも8時間以上が必要と考えられる、としています。</p></div>
-<div class="card"><h3>確認書と記録が必要</h3><p>実施後は確認書（参考様式第5-8号）を示して署名を得て、記録しておく必要があります。</p></div></div>
-{srcblock([SRC_YORYO])}</div></section>
-<section class="band alt"><div class="wrap"><h2 class="sec">HELLO JAPAN でできること</h2><div class="cards">
-<a class="card" href="/features/learning/"><span class="n">受講者</span><h3>母国語のスマホ教材とテスト</h3><p>自分のスマホで、自分の言語で受講。章ごとの理解度テストで、間違えた所はもう一度。</p></a>
-<a class="card" href="/features/dashboard/"><span class="n">担当者・管理者</span><h3>進み具合が一目で分かる</h3><p>未着手・途中で止まっている人・テスト不合格・署名待ちだけを一覧で。</p></a>
-<a class="card" href="/features/records/"><span class="n">記録</span><h3>電子署名と確認書</h3><p>受講時間・点数・署名日時を記録し、確認書をPDFで保存できます。</p></a></div></div></section>
-<section class="band"><div class="wrap"><h2 class="sec">生活オリエンテーションで伝えること</h2><p>入管庁の運用要領が「情報提供しなければならない」と定める事項を、8つに分けて解説しています。</p><div class="cards">{topic_cards}</div>
-<p style="margin-top:20px"><a href="/orientation/">生活オリエンテーションとは（全体のまとめ）</a></p>{cta()}</div></section>'''
+<p class="lead">教材・理解度テスト・電子署名・確認書まで、ひとつで完結。<br>担当者は「止まっている人」だけを見れば大丈夫です。</p>
+<div class="top-cta"><a class="btn cta" href="{DEMO}#/admin">無料でデモを触る →</a><a class="btn" href="{DEMO}#/l/3w2m4p5s364a3q">受講者画面を見る</a></div>
+<div class="top-langs" aria-label="対応言語"><span>日本語</span><span>Tiếng Việt</span><span>English</span><span>ほか順次</span></div></div>
+<div class="top-vis" aria-hidden="true"><div class="top-sun"></div><div class="top-phone">
+<div class="ph-h">Trang của tôi</div><div style="padding:0 14px"><div class="ph-bar"><b></b></div><small style="color:#5d6f8c">3/8 chương</small></div>
+<div class="ph-go">Học tiếp ▶</div><div class="ph-ch"><i class="d">✓</i>Giới thiệu</div><div class="ph-ch"><i class="d">✓</i>Cuộc sống ở Nhật</div><div class="ph-ch"><i class="d">✓</i>Tiền và ngân hàng</div><div class="ph-ch"><i class="c">4</i>Thủ tục hành chính</div><div class="ph-ch"><i>5</i>Bệnh viện</div><div class="ph-ch"><i>6</i>Phòng chống thiên tai</div></div>
+<div class="top-float" style="left:0;top:120px">進み具合を自動記録<b>3/8章 ✓</b></div><div class="top-float" style="right:0;bottom:70px">確認書を自動作成<b>PDF ✓</b></div></div></section>
+<section class="top-feats" id="feats">
+<a class="top-feat" href="/features/learning/"><i>📱</i><b>母国語のスマホ教材</b><small>日本語・ベトナム語・英語。受講者は自分のスマホで進めます。</small></a>
+<a class="top-feat" href="/features/learning/"><i>✅</i><b>理解度テスト</b><small>章ごとに確認。間違えた問題はもう一度出ます。</small></a>
+<a class="top-feat" href="/features/records/"><i>✍️</i><b>電子署名</b><small>受講の最後に、画面上で署名します。</small></a>
+<a class="top-feat" href="/features/records/"><i>📄</i><b>確認書・記録</b><small>受講時間と署名から確認書を作成し、PDFで保存できます。</small></a></section>
+</div>
+<section class="band"><div class="wrap"><h2 class="sec">生活オリエンテーションで伝えること</h2><p>入管庁の運用要領が「情報提供しなければならない」と定める事項を、8つに分けて解説しています。</p><div class="cards">{''.join(f'<a class="card" href="/orientation/{s}/"><span class="n">{i}</span><h3>{esc(t)}</h3></a>' for i, (s, t, *_) in enumerate(TOPICS, 1))}</div>
+<p style="margin-top:20px"><a href="/orientation/">生活オリエンテーションとは（全体のまとめ）</a>／<a href="/pricing/">料金</a>／<a href="/faq/">よくある質問</a></p></div></section>'''
+    topnav = f'''<header class="top-nav"><a class="top-logo wordmark" href="/">{LOGO_SVG}</a><a class="lk" href="/features/">機能</a><a class="lk" href="/orientation/">生活オリエンテーションとは</a><a class="lk" href="/pricing/">料金</a><a class="lk" href="{DEMO}#/admin">デモ画面</a><span class="sp"></span><span class="pill-demo">デモ環境</span><a class="btn primary sm" href="{DEMO}#/admin">無料でデモを触る</a></header>'''
     page('/', 'HELLO JAPAN｜特定技能の生活オリエンテーションを母国語のスマホ学習に',
          '特定技能外国人の生活オリエンテーションを、母国語のスマホ教材・理解度テスト・電子署名・確認書までひとつで。登録支援機関・受入れ企業向けのサービスです。', top,
-         jsonld={'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'HELLO JAPAN', 'url': BASE + '/'})
+         jsonld={'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'HELLO JAPAN', 'url': BASE + '/'},
+         header=topnav, extra_css='<link rel="stylesheet" href="/top.css"><style>a.top-feat{text-decoration:none;color:inherit}.top{min-height:0}.top .btn,.top-nav .btn{line-height:1;box-shadow:none}.top .btn.cta{box-shadow:0 5px 0 var(--orange-d)}.top-nav .btn.primary{box-shadow:0 4px 0 var(--blue-d)}</style>')
 
     # 生活オリエンテーションとは（ピラー）
     tl = ''.join(f'<li><a href="/orientation/{s}/">{esc(t)}</a></li>' for s, t, *_ in TOPICS)
@@ -305,9 +311,17 @@ def build():
                 f'HELLO JAPAN の{t}について。{lead}', '', f'<p>{lead}</p>' + body, [SRC_YORYO] if s == 'records' else [],
                 related=[(f'/features/{x[0]}/', x[1]) for x in fpages if x[0] != s] + [('/orientation/', '生活オリエンテーションとは')])
 
-    # 料金（未確定）
-    article('/pricing/', [('/pricing/', '料金')], '料金', '料金｜HELLO JAPAN', 'HELLO JAPAN の料金のご案内。',
-            '', '<p>正式な料金は準備中です。決まりしだい、このページでお知らせします。</p><p>デモはいつでも無料で触れます。</p>', [])
+    # 料金（okina 12/16「仮で料金入れて」。金額は仮・正式決定で差し替え）
+    pr = f'''<p class="note">※ 下の金額は検討中の<b>仮の料金</b>です。正式な料金は決まりしだい、このページでお知らせします。</p>
+<div class="cards" style="margin-top:20px">
+<div class="card"><span class="n">まず試したい方</span><h3>スポット</h3><p style="font-size:28px;font-weight:900">9,800円<small style="display:block;font-size:14px;font-weight:500">／受講者1人（税別）</small></p><p>月額なし。受講する人の分だけ。</p></div>
+<div class="card"><span class="n">小規模の受入れ先に</span><h3>ライト</h3><p style="font-size:28px;font-weight:900">10,000円<small style="display:block;font-size:14px;font-weight:500">／月（税別）</small></p><p>受講者 月5人まで。担当者1人。</p></div>
+<div class="card" style="border:2px solid var(--blue)"><span class="n">登録支援機関におすすめ</span><h3>スタンダード</h3><p style="font-size:28px;font-weight:900">20,000円<small style="display:block;font-size:14px;font-weight:500">／月（税別）</small></p><p>受講者 月15人まで。担当者・管理者の画面。</p></div>
+<div class="card"><span class="n">複数の拠点・担当者で</span><h3>プロ</h3><p style="font-size:28px;font-weight:900">30,000円<small style="display:block;font-size:14px;font-weight:500">／月（税別）</small></p><p>受講者 月30人まで。31人目からは1人あたりの追加料金。</p></div></div>
+<h2>どのプランにも含まれるもの</h2><ul><li>母国語のスマホ教材（日本語・ベトナム語・英語。ほかの言語は順次）</li><li>章ごとの理解度テストと総まとめテスト</li><li>電子署名と確認書のPDF出力</li><li>進捗ダッシュボード（未着手・途中・テスト不合格・署名待ち）</li><li>受入れ先ごとの地域情報（ごみの日・病院・役所）の入力</li></ul>
+<h2>デモは無料</h2><p>申し込みの前に、担当者・管理者・受講者の画面を無料で触れます。</p><p><a class="btn" href="{DEMO}#/admin">無料でデモを触る</a></p>'''
+    article('/pricing/', [('/pricing/', '料金')], '料金プラン（仮）', '料金｜HELLO JAPAN（特定技能の生活オリエンテーション）',
+            'HELLO JAPAN の料金プラン。受講者1人から使えるスポットと、月額のライト・スタンダード・プロ。※検討中の仮の料金です。', '', pr, [])
     # 資料
     article('/download/', [('/download/', '資料')], '資料', '資料｜HELLO JAPAN', 'HELLO JAPAN のサービス資料と、生活オリエンテーションの準備に使える資料のご案内。',
             '', f'''<p>次の資料を準備しています。</p><ul><li>HELLO JAPAN サービス紹介資料</li><li>生活オリエンテーション 8時間のカリキュラム表（運用要領の項目との対応つき）</li><li>確認書（参考様式第5-8号）の記入の流れ</li></ul>
