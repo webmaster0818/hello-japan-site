@@ -71,6 +71,18 @@ table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}th,td{bor
 footer.site{background:var(--navy);color:#cfd8e8;padding:36px 0;font-size:14px;margin-top:40px}footer.site a{color:#fff}
 footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:16px}
 footer.site ul{list-style:none;padding:0;margin:0}footer.site li{margin:4px 0}
+.fhero{background:linear-gradient(180deg,#e9f4ff,#fff);padding:28px 0 36px}.fhero h1{font-size:clamp(28px,4vw,42px);font-weight:900;margin:.1em 0 .3em}.fhero .lead{font-size:17px;max-width:40em}.kicker{color:var(--blue);font-weight:800;letter-spacing:.12em;font-size:13px;margin:0}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.role{display:block;background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px;text-decoration:none;color:inherit}.role:hover{border-color:var(--blue)}.role h3{margin:.3em 0}.role p{margin:0;font-size:14px}.role .n{display:inline-block;background:var(--yellow);border-radius:8px;font-weight:900;padding:0 8px;font-size:12px;margin-top:12px}
+.role-img{height:230px;overflow:hidden;border-radius:14px;background:#eef4fc;display:flex;justify-content:center;align-items:flex-start;padding-top:12px}.role-img .phone-shot{width:150px}.role-img .browser{width:100%;margin:0 8px}
+.phone-shot{border:10px solid var(--navy);border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 18px 36px rgba(20,33,61,.18);max-width:260px;margin:0 auto}.phone-shot img{display:block;width:100%;height:auto}
+.browser{border-radius:12px;overflow:hidden;box-shadow:0 18px 36px rgba(20,33,61,.15);border:1px solid var(--line);background:#fff}.browser .bar{height:26px;background:#eef1f6;display:flex;gap:6px;align-items:center;padding-left:12px}.browser .bar i{width:10px;height:10px;border-radius:50%;background:#cfd8e8}.browser img{display:block;width:100%;height:auto}
+.doc-shot{max-width:440px;margin:0 auto;box-shadow:0 18px 36px rgba(20,33,61,.15);border-radius:6px;overflow:hidden;border:1px solid var(--line)}.doc-shot img{display:block;width:100%;height:auto}
+.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;counter-reset:f}.flow li{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 14px;position:relative;text-align:center}.flow li:not(:last-child):after{content:"→";position:absolute;right:-14px;top:40%;color:var(--blue);font-weight:900}.flow .ic{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 8px;border-radius:16px;background:var(--cream);font-size:26px}.flow b{display:block;font-size:15px}.flow small{display:block;font-size:12.5px;color:#5b6b85;line-height:1.6;margin-top:4px}
+.zig{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;margin:56px 0}.zig.rev .zig-img{order:2}.zig-txt h2{font-size:24px;font-weight:900;margin:0 0 12px;border:0;padding:0}
+.checks{list-style:none;padding:0}.checks li{padding-left:30px;position:relative;margin:10px 0}.checks li:before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;display:grid;place-items:center;font-weight:900}
+.shots4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:8px 0 24px}.fig{margin:0}.fig figcaption{text-align:center;font-size:13px;font-weight:700;margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:20px 0}.kpis div{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px}.kpis b{display:block;font-size:16px}.kpis small{color:#5b6b85;font-size:12.5px}
+@media(max-width:860px){.roles,.zig{grid-template-columns:1fr}.zig.rev .zig-img{order:0}.flow{grid-template-columns:1fr 1fr}.flow li:after{display:none}.shots4{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}}
 .preview{background:#fff4c2;text-align:center;font-size:13px;padding:6px}
 """
 
@@ -230,6 +242,7 @@ def build():
     os.makedirs(OUT)
     open(os.path.join(OUT, 'style.css'), 'w').write(CSS)
     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'top.css'), os.path.join(OUT, 'top.css'))
+    shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img'), os.path.join(OUT, 'img'))
     open(os.path.join(OUT, 'favicon.svg'), 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#1f7ae0"/><circle cx="32" cy="32" r="17" fill="none" stroke="#fff" stroke-width="8"/><circle cx="32" cy="32" r="8" fill="#ff5a4e"/></svg>')
 
     # TOP
@@ -287,29 +300,60 @@ def build():
                 f'生活オリエンテーションで伝える「{t}」', title, desc, ans, body, srcs,
                 related=[('/orientation/', '生活オリエンテーションとは（全体のまとめ）')] + others)
 
-    # 機能
-    feat = f'''<p>HELLO JAPAN は、受講者（外国人本人）・担当者・管理者の3つの画面でできています。</p>
-<div class="cards"><a class="card" href="/features/learning/"><h3>受講者：母国語のスマホ教材とテスト</h3><p>言語を選び、章ごとに教材を読み、理解度テストに答えます。</p></a>
-<a class="card" href="/features/dashboard/"><h3>担当者・管理者：進捗ダッシュボード</h3><p>止まっている人、テスト不合格、署名待ちを一覧で。</p></a>
-<a class="card" href="/features/records/"><h3>電子署名と確認書・記録</h3><p>受講時間・点数・署名日時から確認書を作成。</p></a></div>
-<h2>受講の流れ</h2><ol><li>担当者が受講者を登録し、招待URL・QRコードを送る</li><li>受講者が自分のスマホで、自分の言語の教材を受講する</li><li>章ごとの理解度テスト（間違えた所を見直してから次へ）</li><li>最後に総まとめテストと電子署名</li><li>受講時間・点数・署名の記録と確認書PDFを保存</li><li>担当者は、未受講・途中の人だけを一覧で確認する</li></ol>
-<p class="note">いまのデモは日本語・ベトナム語・英語です。ベトナム語・英語の教材は機械翻訳の下書きです。</p>'''
-    article('/features/', [('/features/', '機能')], 'HELLO JAPAN の機能', '機能｜HELLO JAPAN（特定技能の生活オリエンテーション）',
-            'HELLO JAPAN の機能一覧。受講者の母国語スマホ教材・理解度テスト、担当者と管理者の進捗ダッシュボード、電子署名と確認書の作成。', '', feat, [])
+    # 機能（okina 12/16「もっと視覚的に」→ デモの実画面＋流れの図）
+    def shot(src, alt, kind='pc', cap=''):
+        ver = int(os.path.getmtime(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img', src + '.webp')))
+        img = f'<img src="/img/{src}.webp?v={ver}" alt="{esc(alt)}" loading="lazy" width="{600 if kind=="phone" else 1400}" height="{1200 if kind=="phone" else 885}">'
+        fr = f'<div class="phone-shot">{img}</div>' if kind == 'phone' else (f'<div class="doc-shot">{img}</div>' if kind == 'doc' else f'<div class="browser"><div class="bar"><i></i><i></i><i></i></div>{img}</div>')
+        return f'<figure class="fig">{fr}<figcaption>{esc(cap)}</figcaption></figure>' if cap else fr
+    def zig(img_html, title, points, rev=False):
+        li = ''.join(f'<li>{p}</li>' for p in points)
+        return f'<div class="zig{" rev" if rev else ""}"><div class="zig-img">{img_html}</div><div class="zig-txt"><h2>{title}</h2><ul class="checks">{li}</ul></div></div>'
+    flow_steps = [('👤', '登録して招待', '担当者が受講者を登録し、招待URL・QRを送る'), ('📱', '母国語で受講', '本人が自分のスマホで、自分の言語の教材を読む'),
+                  ('✅', '理解度テスト', '章ごとに確認。間違えた所は見直してから次へ'), ('🙋', '「わからない」', 'ボタン1つで担当者に届き、対面で補足'),
+                  ('✍️', '電子署名', '総まとめテストの後、画面に手書きで署名'), ('📄', '確認書PDF', '受講時間・点数・署名から作成して保存')]
+    flow = '<ol class="flow">' + ''.join(f'<li><span class="ic">{i}</span><b>{n}. {t}</b><small>{d}</small></li>' for n, (i, t, d) in enumerate(flow_steps, 1)) + '</ol>'
+    roles = f'''<div class="roles">
+<a class="role" href="/features/learning/"><div class="role-img">{shot('learner', '受講者のマイページ（ベトナム語）', 'phone')}</div><span class="n">受講者（外国人本人）</span><h3>母国語のスマホ教材とテスト</h3><p>進み具合と「続きから」だけの、迷わない画面。</p></a>
+<a class="role" href="/features/dashboard/"><div class="role-img">{shot('staff', '担当者のダッシュボード')}</div><span class="n">担当者・管理者</span><h3>進捗ダッシュボード</h3><p>止まっている人・期限・「わからない」が一目で。</p></a>
+<a class="role" href="/features/records/"><div class="role-img">{shot('admin_records', '確認書・記録の一覧')}</div><span class="n">記録</span><h3>電子署名と確認書</h3><p>受講時間・点数・署名日時から確認書を作成。</p></a></div>'''
+    feat = f'''<section class="fhero"><div class="wrap"><p class="kicker">FEATURES</p><h1>HELLO JAPAN の機能</h1>
+<p class="lead">受講者（外国人本人）・担当者・管理者の3つの画面で、生活オリエンテーションの「説明・確認・署名・記録」をひとつにまとめます。</p></div></section>
+<section class="band"><div class="wrap"><h2 class="sec">3つの画面</h2>{roles}</div></section>
+<section class="band alt"><div class="wrap"><h2 class="sec">受講の流れ</h2>{flow}</div></section>
+<section class="band"><div class="wrap">
+{zig(shot('learner_c_money', '教材の画面（ベトナム語＋日本語の併記）', 'phone'), '母国語で読める。日本語も一緒に', ['1画面1テーマ。本人の言語の下に日本語を小さく併記', '読み上げボタンつき', '分からない所は「わからない」ボタンで担当者へ'])}
+{zig(shot('admin', '管理者のダッシュボード'), '遅れている人だけ、すぐ分かる', ['未着手・受講中・署名待ち・期限が近い・完了を数字で', '入社日の期限、テスト不合格、3日以上動きなしを一覧に', '受講時間が目安に足りない人も表示'], True)}
+{zig(shot('cert', '確認書のPDF（デモ・架空データ）', 'doc'), '確認書はボタンひとつで', ['章ごとの標準時間・受講時間・テスト結果を記載', '省令・運用要領のどの項目を説明したかも記載', 'まとめて印刷／PDFで保存'])}
+<p class="note">画面はデモのものです（団体名・人名はすべて架空。ベトナム語・英語の教材は機械翻訳の下書き）。</p>
+{cta()}</div></section>'''
+    page('/features/', '機能｜HELLO JAPAN（特定技能の生活オリエンテーション）',
+         'HELLO JAPAN の機能。受講者の母国語スマホ教材・理解度テスト、担当者と管理者の進捗ダッシュボード、電子署名と確認書の作成を、実際の画面で紹介します。',
+         feat, [('/features/', '機能')])
+
     fpages = [
-     ('learning', '母国語のスマホ教材と理解度テスト', '受講者は自分のスマホで受講します。', '''<h2>受講者がすること</h2><ol><li>招待URL・QRコードから開き、言語を選ぶ</li><li>マイページで進み具合と、入社日までの残り日数を見る</li><li>「続きから」で次の章へ。1画面1テーマの教材を読む（読み上げボタンつき）</li><li>章末の理解度テスト。間違えたら該当ページを見直してから再挑戦</li><li>分からない所は「わからない」ボタンで担当者に知らせる</li><li>総まとめテスト → 内容の確認 → 手書きの電子署名</li></ol>
-<h2>地域ごとの情報</h2><p>ごみの日・最寄りの病院・役所など、受入れ先によって違う情報は、担当者が入力した内容が教材の中に表示されます。</p>
-<h2>終わった後も</h2><p>困ったときの相談先（担当者・入管・労働基準監督署など）は、受講が終わった後もいつでも開けます。</p>'''),
-     ('dashboard', '進捗ダッシュボード（担当者・管理者）', '担当者は「今日やること」から。', '''<h2>担当者の画面</h2><ul><li>今日やること：入社日が近いのに未着手の人、何日も止まっている人、テスト不合格、署名待ち</li><li>受講者一覧：受入れ先・言語・状態で絞り込み</li><li>受講者の詳細：章ごとの所要時間と点数、間違えた問題、「わからない」の内容</li><li>対面・オンラインで補足した時間の入力（受講時間に合算）</li><li>招待URLの再送、地域情報（ごみの日・病院・役所）の入力</li></ul>
-<h2>管理者の画面</h2><ul><li>全体の件数：未着手・受講中・署名待ち・期限が近い・完了</li><li>担当者ごとの受け持ちと遅れ</li><li>受入れ先ごとの人数・言語・完了率</li><li>TODO（期限の2週間前からダッシュボードに表示）</li><li>確認書・記録のまとめての出力と操作履歴</li></ul>'''),
-     ('records', '電子署名と確認書・記録', '受講時間・点数・署名日時を記録します。', '''<h2>記録されること</h2><table><tr><th>誰が</th><td>受講者・受入れ先・担当者</td></tr><tr><th>いつ・何分</th><td>章ごとの受講時間と、対面・オンラインで補足した時間</td></tr><tr><th>何点</th><td>章ごとの理解度テストと総まとめテストの点数</td></tr><tr><th>署名</th><td>手書きの電子署名と署名日時</td></tr></table>
-<h2>確認書</h2><p>入管庁の運用要領は、生活オリエンテーションを実施したら、確認書（参考様式第5-8号）を本人に示して確認し、署名を得て記録しておく必要があるとしています。HELLO JAPAN では、記録した受講時間と署名から確認書をPDFで作成・保存できます。</p>
-<h2>8時間に足りないときは</h2><p>受講時間と補足の時間を合算し、目安の時間に足りない場合は担当者に知らせます。</p>'''),
+     ('learning', '母国語のスマホ教材と理解度テスト', '受講者は、自分のスマホで、自分の言語で受講します。', lambda: f'''
+<div class="shots4">{shot('learner', 'マイページ', 'phone', '① マイページ：進み具合と「続きから」')}{shot('learner_c_money', '教材', 'phone', '② 教材：母国語＋日本語の併記')}{shot('learner_q_money', '理解度テスト', 'phone', '③ 章末テスト：全問正解で次の章へ')}{shot('learner_help', '相談先', 'phone', '④ 相談先：受講後もいつでも開ける')}</div>
+<div class="cards">
+<div class="card"><span class="n">教材</span><ul class="checks"><li>招待URL・QRから開き、言語を選ぶだけ。ログインは不要</li><li>1画面1テーマ。本人の言語の下に日本語を併記</li><li>読み上げボタンつき</li><li>ごみの日・病院・役所など、受入れ先ごとの情報を表示</li></ul></div>
+<div class="card"><span class="n">理解度テスト</span><ul class="checks"><li>章の終わりに3〜5問</li><li>間違えたら該当ページを見直してから再挑戦</li><li>何回目で合格したかも記録</li></ul></div>
+<div class="card"><span class="n">相談先</span><ul class="checks"><li>支援担当者の名前と連絡先</li><li>110番・119番などの緊急連絡先</li><li>受講が終わった後も、いつでも開ける</li></ul></div></div>'''),
+     ('dashboard', '進捗ダッシュボード（担当者・管理者）', '担当者は「今日やること」から。管理者は全体の遅れと偏りを見ます。', lambda: f'''
+{zig(shot('staff', '担当者のダッシュボード'), '担当者の画面', ['自分の受け持ちの未着手・受講中・署名待ち・期限が近い・完了', '支援TODO（期限が近い順）', '入社日の期限を過ぎた人・近い人', '「わからない」が押された人', 'テスト不合格・3日以上動きなし・受講時間が目安に不足'])}
+{zig(shot('admin', '管理者のダッシュボード'), '管理者の画面', ['受入れ先・担当者・受講者の全体の数字', '担当者ごとの受け持ちと遅れ', '受入れ先・担当者・TODO・確認書をメニューから管理'], True)}
+<div class="kpis"><div><b>未着手</b><small>未招待を含む</small></div><div><b>受講中</b><small>途中で止まっている人も</small></div><div><b>署名待ち</b><small>全章を終えて署名がまだ</small></div><div><b>期限が近い</b><small>入社日を過ぎた／7日以内</small></div><div><b>完了</b><small>完了率つき</small></div></div>'''),
+     ('records', '電子署名と確認書・記録', '受講時間・点数・署名日時を記録し、確認書を作ります。', lambda: f'''
+{zig(shot('admin_records', '確認書・記録の一覧'), '確認書・記録の一覧', ['受入れ先・署名日で絞り込み', '受講者ごとの署名日時・合計時間・テスト・出力状況', '目安の時間に足りない人はオレンジ色で表示', '選んだ確認書をまとめて印刷／PDF'])}
+{zig(shot('cert', '確認書のPDF', 'doc'), '確認書（PDF）', ['受講者・受入れ機関・入社日・実施言語・実施方法・実施担当者', '章ごとに、省令・運用要領のどの事項を説明したか', '標準時間・受講時間・確認テストの結果'], True)}
+<h2>なぜ確認書が必要か</h2><p>入管庁の運用要領は、生活オリエンテーションを実施したら、確認書（参考様式第5-8号）を本人に示して確認し、署名を得て記録しておく必要があるとしています。HELLO JAPAN の確認書は、その作成と保存を補助するための受講記録です。正式な確認書は、入管庁が公表する参考様式などを用いて作成します。</p>
+{srcblock([SRC_YORYO])}'''),
     ]
     for s, t, lead, body in fpages:
-        article(f'/features/{s}/', [('/features/', '機能'), (f'/features/{s}/', t)], t, f'{t}｜HELLO JAPAN',
-                f'HELLO JAPAN の{t}について。{lead}', '', f'<p>{lead}</p>' + body, [SRC_YORYO] if s == 'records' else [],
-                related=[(f'/features/{x[0]}/', x[1]) for x in fpages if x[0] != s] + [('/orientation/', '生活オリエンテーションとは')])
+        others = ''.join(f'<a class="card" href="/features/{x[0]}/"><h3>{esc(x[1])}</h3></a>' for x in fpages if x[0] != s)
+        html_ = f'''<section class="fhero"><div class="wrap"><p class="kicker">FEATURES</p><h1>{esc(t)}</h1><p class="lead">{esc(lead)}</p></div></section>
+<section class="band"><div class="wrap">{body()}<p class="note">画面はデモのものです（団体名・人名はすべて架空。ベトナム語・英語の教材は機械翻訳の下書き）。</p>
+<h2 class="sec" style="margin-top:40px">ほかの機能</h2><div class="cards">{others}<a class="card" href="/orientation/"><h3>生活オリエンテーションとは</h3></a></div>{cta()}</div></section>'''
+        page(f'/features/{s}/', f'{t}｜HELLO JAPAN', f'HELLO JAPAN の{t}を、実際の画面で紹介します。{lead}', html_, [('/features/', '機能'), (f'/features/{s}/', t)])
 
     # 料金（okina 12/16「仮で料金入れて」。金額は仮・正式決定で差し替え）
     pr = f'''<p class="note">※ 下の金額は検討中の<b>仮の料金</b>です。正式な料金は決まりしだい、このページでお知らせします。</p>
