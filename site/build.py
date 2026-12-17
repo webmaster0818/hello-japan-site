@@ -252,7 +252,7 @@ def build():
 <span class="top-badge">⭐ 特定技能の生活オリエンテーション</span>
 <h1>8時間の説明を、<br><em>母国語のスマホ学習</em>に。</h1>
 <p class="lead">教材・理解度テスト・電子署名・確認書まで、ひとつで完結。<br>担当者は「止まっている人」だけを見れば大丈夫です。</p>
-<div class="top-cta"><a class="btn cta" href="{DEMO}#/admin">無料でデモを触る →</a><a class="btn" href="{DEMO}#/l/3w2m4p5s364a3q">受講者画面を見る</a></div>
+<div class="top-cta"><a class="btn cta" href="{DEMO}#/admin">無料でデモを触る →</a><a class="btn" href="{DEMO}">受講者画面を見る</a></div>
 <div class="top-langs" aria-label="対応言語"><span>日本語</span><span>Tiếng Việt</span><span>English</span><span>ほか順次</span></div></div>
 <div class="top-vis" aria-hidden="true"><div class="top-sun"></div><div class="top-phone">
 <div class="ph-h">Trang của tôi</div><div style="padding:0 14px"><div class="ph-bar"><b></b></div><small style="color:#5d6f8c">3/8 chương</small></div>
